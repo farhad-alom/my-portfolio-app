@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ExternalLink, FolderCode } from "lucide-react"
+import { SiGithub } from "react-icons/si"
 
 import { buttonVariants } from "@/components/ui/button"
 import type { Project } from "@/lib/projects"
@@ -9,14 +10,14 @@ import { cn } from "@/lib/utils"
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg">
-      {/* Preview image, or a clean placeholder illustration. */}
+      {/* Preview image, or a clean fallback illustration. */}
       <div className="relative aspect-video overflow-hidden border-b border-border bg-linear-to-br from-primary/15 via-card to-card">
         {project.image ? (
           <Image
             src={project.image}
             alt={`Screenshot of ${project.title}`}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 384px"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 576px"
             className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
@@ -35,45 +36,67 @@ export default function ProjectCard({ project }: { project: Project }) {
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-semibold transition-colors group-hover:text-primary">
+      <div className="flex flex-1 flex-col p-6 lg:p-7">
+        <h3 className="text-[22px] leading-tight font-semibold text-balance transition-colors group-hover:text-primary lg:text-[24px]">
           {project.title}
         </h3>
 
-        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 line-clamp-4 text-[16px] leading-[1.7] text-pretty text-muted-foreground sm:text-[17px]">
           {project.summary}
         </p>
 
-        <ul className="mt-4 flex flex-wrap gap-1.5">
+        <ul className="mt-5 flex flex-wrap gap-2">
           {project.stack.map((tech) => (
             <li
               key={tech}
-              className="rounded-md border border-border bg-background/60 px-2 py-0.5 font-mono text-[0.7rem] text-muted-foreground"
+              className="rounded-md border border-border bg-background/60 px-2.5 py-1 font-mono text-[12px] text-muted-foreground"
             >
               {tech}
             </li>
           ))}
         </ul>
 
-        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-border pt-4">
+        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-border pt-5">
           <Link
             href={`/projects/${project.slug}`}
-            className={cn(buttonVariants({ variant: "outline", size: "sm" }), "flex-1")}
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "min-w-32 flex-1 text-[14px]"
+            )}
           >
-            Read More
+            View Details
             <ArrowRight aria-hidden="true" />
             <span className="sr-only">about {project.title}</span>
           </Link>
+
+          {project.repoUrl ? (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants({ variant: "ghost" }),
+                "min-w-32 flex-1 text-[14px]"
+              )}
+            >
+              <SiGithub aria-hidden="true" />
+              GitHub
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          ) : null}
 
           {project.liveUrl ? (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "flex-1")}
+              className={cn(
+                buttonVariants({ variant: "ghost" }),
+                "min-w-32 flex-1 text-[14px]"
+              )}
             >
               <ExternalLink aria-hidden="true" />
-              View Live Site
+              Live Site
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           ) : (
@@ -81,8 +104,8 @@ export default function ProjectCard({ project }: { project: Project }) {
               aria-disabled="true"
               title="No live demo link has been added for this project yet."
               className={cn(
-                buttonVariants({ variant: "ghost", size: "sm" }),
-                "flex-1 cursor-not-allowed opacity-60"
+                buttonVariants({ variant: "ghost" }),
+                "min-w-32 flex-1 cursor-not-allowed text-[14px] opacity-60"
               )}
             >
               <ExternalLink aria-hidden="true" />

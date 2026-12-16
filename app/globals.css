@@ -162,7 +162,6 @@
 }
 
 @layer components {
-
   /* One shared width + padding for every section. */
   .container-page {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
@@ -170,7 +169,7 @@
 
   /* Keeps the sticky navbar from covering section headings. */
   .section {
-    @apply scroll-mt-24 py-16 sm:py-20;
+    @apply scroll-mt-24 py-[4.5rem] sm:py-[5.5rem] lg:py-[6.25rem];
   }
 }
 

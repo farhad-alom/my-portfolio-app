@@ -31,7 +31,13 @@ export default function Footer() {
           ))}
         </ul>
 
-        <p className="text-sm text-muted-foreground">
+        <p className="text-[14px] font-medium text-foreground">
+          {site.name}
+        </p>
+        <p className="text-[13px] text-muted-foreground">
+          {site.title}
+        </p>
+        <p className="text-[13px] text-muted-foreground">
           © {new Date().getFullYear()} {site.name}. Made with{" "}
           <Heart
             className="inline size-3.5 fill-destructive align-[-0.125em] text-destructive"

@@ -17,7 +17,7 @@ type FieldErrors = {
 type Status = "idle" | "sending" | "success" | "error"
 
 const fieldClass =
-  "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive"
+  "w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-base text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive"
 
 export default function ContactForm() {
   const [errors, setErrors] = useState<FieldErrors>({})
@@ -55,7 +55,9 @@ export default function ContactForm() {
 
     if (!isEmailJsConfigured) {
       setStatus("error")
-      setFeedback(`The contact form is not set up yet. Please email me at ${site.email}.`)
+      setFeedback(
+        `The contact form is not set up yet. Please email me at ${site.email}.`
+      )
       return
     }
 
@@ -66,28 +68,36 @@ export default function ContactForm() {
       await sendContactMessage({ name, email, message })
       form.reset()
       setStatus("success")
-      setFeedback("Thanks for reaching out! Your message was sent and I will reply as soon as I can.")
+      setFeedback(
+        "Thanks for reaching out! Your message was sent and I will reply as soon as I can."
+      )
     } catch {
       setStatus("error")
-      setFeedback(`Something went wrong. Please try again, or email me at ${site.email}.`)
+      setFeedback(
+        `Something went wrong. Please try again, or email me at ${site.email}.`
+      )
     }
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate className="grid gap-4">
       {!isEmailJsConfigured ? (
-        <p className="flex items-start gap-2 rounded-lg border border-border bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
-          <CircleAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+        <p className="flex items-start gap-2 rounded-lg border border-border bg-muted/60 px-3 py-2.5 text-[13px] leading-relaxed text-muted-foreground">
+          <CircleAlert
+            className="mt-0.5 size-3.5 shrink-0"
+            aria-hidden="true"
+          />
           <span>
-            EmailJS keys are missing in this environment. Add them to <code>.env</code> to enable the
-            form, or email me directly at {site.email}.
+            EmailJS keys are missing in this environment. Add them to{" "}
+            <code>.env</code> to enable the form, or email me directly at{" "}
+            {site.email}.
           </span>
         </p>
       ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1.5">
-          <label htmlFor="name" className="text-sm font-medium">
+          <label htmlFor="name" className="text-[15px] font-medium">
             Name
           </label>
           <input
@@ -103,14 +113,17 @@ export default function ContactForm() {
             className={fieldClass}
           />
           {errors.name ? (
-            <p id="name-error" className="text-xs text-destructive">
+            <p
+              id="name-error"
+              className="text-[13px] font-medium text-destructive"
+            >
               {errors.name}
             </p>
           ) : null}
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="email" className="text-sm font-medium">
+          <label htmlFor="email" className="text-[15px] font-medium">
             Email
           </label>
           <input
@@ -126,7 +139,10 @@ export default function ContactForm() {
             className={fieldClass}
           />
           {errors.email ? (
-            <p id="email-error" className="text-xs text-destructive">
+            <p
+              id="email-error"
+              className="text-[13px] font-medium text-destructive"
+            >
               {errors.email}
             </p>
           ) : null}
@@ -134,7 +150,7 @@ export default function ContactForm() {
       </div>
 
       <div className="grid gap-1.5">
-        <label htmlFor="message" className="text-sm font-medium">
+        <label htmlFor="message" className="text-[15px] font-medium">
           Message
         </label>
         <textarea
@@ -149,7 +165,10 @@ export default function ContactForm() {
           className={cn(fieldClass, "resize-y")}
         />
         {errors.message ? (
-          <p id="message-error" className="text-xs text-destructive">
+          <p
+            id="message-error"
+            className="text-[13px] font-medium text-destructive"
+          >
             {errors.message}
           </p>
         ) : null}
@@ -159,7 +178,10 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}
+          className={cn(
+            buttonVariants({ size: "lg" }),
+            "w-full text-[15px] sm:w-auto"
+          )}
         >
           {status === "sending" ? (
             <>
@@ -174,7 +196,7 @@ export default function ContactForm() {
           )}
         </button>
 
-        <p className="text-xs text-muted-foreground">
+        <p className="text-[13px] text-muted-foreground">
           I usually reply within a day or two.
         </p>
       </div>
@@ -184,16 +206,22 @@ export default function ContactForm() {
           role={status === "error" ? "alert" : "status"}
           aria-live="polite"
           className={cn(
-            "flex items-start gap-2 rounded-lg border px-3 py-2 text-sm",
+            "flex items-start gap-2 rounded-lg border px-3 py-2.5 text-[15px] leading-relaxed",
             status === "error"
               ? "border-destructive/40 bg-destructive/10 text-destructive"
               : "border-primary/40 bg-primary/10 text-foreground"
           )}
         >
           {status === "error" ? (
-            <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <CircleAlert
+              className="mt-0.5 size-4 shrink-0"
+              aria-hidden="true"
+            />
           ) : (
-            <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+            <CircleCheck
+              className="mt-0.5 size-4 shrink-0 text-primary"
+              aria-hidden="true"
+            />
           )}
           <span>{feedback}</span>
         </div>

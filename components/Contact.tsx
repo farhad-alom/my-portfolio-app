@@ -5,7 +5,7 @@ import { SiGithub } from "react-icons/si"
 import ContactForm from "@/components/ContactForm"
 import SectionHeading from "@/components/SectionHeading"
 import { buttonVariants } from "@/components/ui/button"
-import { site } from "@/lib/site"
+import { content, site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 const details = [
@@ -41,43 +41,49 @@ export default function Contact() {
           id="contact-heading"
           eyebrow="Contact"
           title="Let's build something together"
-          description="Have a junior role, an internship, or a project idea? Send me a message and I will get back to you."
+          description={content.contactIntro}
         />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <h3 className="text-lg font-semibold">Send me a message</h3>
-            <p className="mt-1 mb-5 text-sm text-muted-foreground">
+        <div className="mt-12 grid gap-7 lg:mt-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
+          <div className="rounded-2xl border border-border bg-card p-7 lg:p-8">
+            <h3 className="text-[22px] leading-tight font-semibold lg:text-[24px]">
+              Send me a message
+            </h3>
+            <p className="mt-2 mb-6 text-[17px] leading-[1.75] text-pretty text-muted-foreground">
               Fill in the form and it goes straight to my inbox.
             </p>
             <ContactForm />
           </div>
 
-          <div className="flex flex-col gap-4">
-            <div className="rounded-2xl border border-border bg-card p-6">
-              <h3 className="text-lg font-semibold">Contact details</h3>
+          <div className="flex flex-col gap-5">
+            <div className="rounded-2xl border border-border bg-card p-7 lg:p-8">
+              <h3 className="text-[22px] leading-tight font-semibold lg:text-[24px]">
+                Contact details
+              </h3>
 
-              <ul className="mt-5 grid gap-4">
+              <ul className="mt-6 grid gap-5">
                 {details.map((detail) => (
                   <li key={detail.label} className="flex items-start gap-3">
-                    <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <detail.icon className="size-4" aria-hidden="true" />
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <detail.icon className="size-4.5" aria-hidden="true" />
                     </span>
 
                     <div className="min-w-0">
-                      <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                      <p className="text-[13px] font-medium tracking-wide text-muted-foreground uppercase">
                         {detail.label}
                       </p>
 
                       {detail.href ? (
                         <a
                           href={detail.href}
-                          className="mt-0.5 block truncate text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                          className="mt-1 block text-base font-medium break-all text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:rounded focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
                         >
                           {detail.value}
                         </a>
                       ) : (
-                        <p className="mt-0.5 text-sm font-medium text-foreground">{detail.value}</p>
+                        <p className="mt-1 text-base font-medium text-foreground">
+                          {detail.value}
+                        </p>
                       )}
                     </div>
                   </li>
@@ -85,15 +91,20 @@ export default function Contact() {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card p-6">
-              <h3 className="text-sm font-semibold">Find me online</h3>
+            <div className="rounded-2xl border border-border bg-card p-7 lg:p-8">
+              <h3 className="text-[22px] leading-tight font-semibold lg:text-[24px]">
+                Find me online
+              </h3>
 
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2.5">
                 <a
                   href={site.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+                  className={cn(
+                    buttonVariants({ variant: "outline" }),
+                    "text-[14px]"
+                  )}
                 >
                   <SiGithub aria-hidden="true" />
                   GitHub
@@ -104,7 +115,10 @@ export default function Contact() {
                   href={site.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+                  className={cn(
+                    buttonVariants({ variant: "outline" }),
+                    "text-[14px]"
+                  )}
                 >
                   <FaLinkedinIn aria-hidden="true" />
                   LinkedIn

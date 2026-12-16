@@ -5,7 +5,11 @@ import { site } from "@/lib/site"
 
 export default function Education() {
   return (
-    <section id="education" aria-labelledby="education-heading" className="section">
+    <section
+      id="education"
+      aria-labelledby="education-heading"
+      className="section"
+    >
       <div className="container-page">
         <SectionHeading
           id="education-heading"
@@ -13,45 +17,56 @@ export default function Education() {
           title="Where I started, and where I am heading"
         />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <article className="rounded-2xl border border-border bg-card p-6">
+        <div className="mt-12 grid gap-7 lg:mt-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
+          <article className="rounded-2xl border border-border bg-card p-7 lg:p-8">
             <div className="flex items-start gap-4">
-              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <GraduationCap className="size-5" aria-hidden="true" />
+              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <GraduationCap className="size-6" aria-hidden="true" />
               </span>
 
               <div>
-                <h3 className="text-base font-semibold">{site.education.degree}</h3>
+                <h3 className="text-[22px] leading-tight font-semibold text-balance lg:text-[24px]">
+                  {site.education.degree}
+                </h3>
 
                 {site.education.institution ? (
-                  <p className="mt-1 text-sm text-muted-foreground">{site.education.institution}</p>
+                  <p className="mt-1.5 text-base text-muted-foreground">
+                    {site.education.institution} · {site.education.period}
+                  </p>
                 ) : null}
 
-                <p className="mt-2 inline-flex rounded-full border border-border bg-background/60 px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
+                <p className="mt-3 inline-flex rounded-full border border-border bg-background/60 px-3 py-1 text-[13px] font-medium text-muted-foreground">
                   {site.education.status}
                 </p>
               </div>
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-6 text-[16px] leading-[1.75] text-muted-foreground sm:text-[17px]">
               {site.education.description}
             </p>
           </article>
 
-          <article className="rounded-2xl border border-border bg-card p-6">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Sparkles className="size-5" aria-hidden="true" />
+          <article className="rounded-2xl border border-border bg-card p-7 lg:p-8">
+            <div className="flex items-center gap-4">
+              <span className="inline-flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Sparkles className="size-6" aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-base font-semibold">Learning journey</h3>
-                <p className="text-sm text-muted-foreground">What I am working on right now</p>
+                <h3 className="text-[22px] leading-tight font-semibold lg:text-[24px]">
+                  Learning journey
+                </h3>
+                <p className="text-[15px] text-muted-foreground">
+                  What I am working on right now
+                </p>
               </div>
             </div>
 
-            <ul className="mt-5 grid gap-2.5">
+            <ul className="mt-6 grid gap-3">
               {site.currentlyLearning.map((topic) => (
-                <li key={topic} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                <li
+                  key={topic}
+                  className="flex items-start gap-2.5 text-[16px] leading-[1.7] text-muted-foreground sm:text-[17px]"
+                >
                   <span
                     aria-hidden="true"
                     className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary"

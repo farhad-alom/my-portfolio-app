@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   creator: site.name,
   keywords: [
     "Farhad Alom",
-    "Full-Stack Web Developer",
-    "junior web developer",
+    "Junior MERN Stack Web Developer",
+    "MERN stack developer",
     "React developer",
     "Next.js developer",
     "Rajshahi",
@@ -68,7 +68,12 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={cn("antialiased", geist.variable, fontMono.variable, "font-sans")}
+      className={cn(
+        "antialiased",
+        geist.variable,
+        fontMono.variable,
+        "font-sans"
+      )}
     >
       <body className="flex min-h-screen flex-col">
         <ThemeProvider>

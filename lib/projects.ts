@@ -1,8 +1,6 @@
 /**
- * Project data — this is the only file you need to edit to add your real work.
- *
- * Each object below is a PLACEHOLDER. Replace the text, add the real tech stack,
- * and fill in `repoUrl` / `liveUrl` when your project is online.
+ * Project data — this is the only file you need to edit to add real work.
+ * Append a new object here when another real project is ready.
  * Any link you leave out is automatically hidden (no fake buttons).
  */
 export type Project = {
@@ -26,52 +24,28 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  // {
-  //   slug: "project-one",
-  //   title: "Your First Project",
-  //   image: "", // IMAGE add here 
-  //   summary:
-  //     "Replace this card with a project you have built. Describe what it does and who it is for in one or two clear sentences.",
-  //   stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-  //   overview:
-  //     "This is placeholder text. Write a short overview of your project here: the problem it solves, what you learned while building it, and how someone would use it.",
-  //   features: [
-  //     "Add three to five real features of your project",
-  //     "For example: responsive layout on every screen size",
-  //     "For example: search, filtering, or a contact form",
-  //   ],
-  //   challenges: [
-  //     {
-  //       title: "What was the hardest part?",
-  //       solution:
-  //         "Explain how you solved it. This shows recruiters how you think and learn.",
-  //     },
-  //   ],
-  //   improvements: [
-  //     "What would you add next if you had more time?",
-  //     "What did you learn that you would do differently now?",
-  //   ],
-  //   isPlaceholder: true,
-  // },
-  // ========================================================================
   {
-
     slug: "salonbook",
     title: "SalonBook",
     image: "/salonbook.png",
     summary:
-      "A full-stack salon appointment booking platform. Customers book services and pay online with Stripe after the admin confirms, and admins manage services, appointments, users, and payments.",
+      "A full-stack salon appointment booking platform where customers browse services, request bookings, and pay with Stripe after admin confirmation. Admins manage services, appointments, users, and payments from a dashboard.",
     stack: [
       "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
       "Express.js",
       "MongoDB",
+      "Mongoose",
       "Better Auth",
       "JWT",
       "Stripe",
       "Tailwind CSS",
+      "shadcn/ui",
     ],
     overview:
-      "SalonBook lets customers explore salon services, request an appointment, and pay online once the admin confirms it. The admin has a separate dashboard to manage services, appointments, customers, and payment transactions. I built the client with Next.js and the REST API with Express.js and MongoDB. Authentication uses Better Auth, protected API routes use JWT, and payments use Stripe Checkout with a verified webhook.",
+      "SalonBook lets customers explore salon services, request an appointment, and pay online once the admin confirms it. The admin has a separate dashboard to manage services, appointments, customers, and payment transactions. I built the client with Next.js and the REST API with Node.js, Express.js, and MongoDB. Authentication uses Better Auth, protected API routes use JWT, and payments use Stripe Checkout with a verified webhook.",
     features: [
       "Browse services with search by name, category filter, and sort by price",
       "Email/password and Google sign-in with Better Auth",
@@ -91,7 +65,7 @@ export const projects: Project[] = [
       {
         title: "Role-based security on the server",
         solution:
-          "Hiding dashboard links is not real security. I added JWT verification middleware on the Express server and checked the user's role, and blocked status, on every protected API.",
+          "Hiding dashboard links is not real security. I added JWT verification middleware on the Express server and checked the user's role and blocked status on every protected API.",
       },
       {
         title: "Google sign-in error on the live site",
@@ -110,8 +84,6 @@ export const projects: Project[] = [
     liveUrl: "https://salonbook-client-puce.vercel.app",
     isPlaceholder: false,
   },
-  // ====================================================================
-
   {
     slug: "studiospace",
     title: "StudioSpace",
@@ -120,11 +92,16 @@ export const projects: Project[] = [
       "A full-stack marketplace where photographers, filmmakers, podcasters, and musicians can find, book, and list creative studios by the hour.",
     stack: [
       "Next.js",
+      "React",
+      "TypeScript",
       "Express.js",
       "MongoDB",
+      "Mongoose",
       "Better Auth",
       "JWT",
       "Tailwind CSS",
+      "shadcn/ui",
+      "jsPDF",
     ],
     overview:
       "StudioSpace is a peer-to-peer platform for sharing creative workspaces. Visitors can search studios by title or location, filter by category, and book a date and time slot with a live hourly price. Studio owners can add, update, and delete their own listings. I built the client with Next.js and the REST API with Express.js and MongoDB. Authentication uses Better Auth with Google login, and the session is kept in an HTTPOnly cookie.",
