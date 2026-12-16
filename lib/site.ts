@@ -53,13 +53,22 @@ export const navLinks = [
 ] as const
 
 /** Long copy that you may want to rewrite — kept in one place. */
+
 export const content = {
   heroIntro:
-    "I'm an aspiring Full-Stack Web Developer passionate about building responsive, accessible, and user-friendly web applications. I'm continuously improving my skills in modern frontend and backend technologies through hands-on projects and practical learning. I enjoy solving problems, exploring new tools, and turning ideas into functional digital experiences. My goal is to contribute to real-world projects, learn from experienced developers, and grow as a software professional.",
+    "I'm a Junior MERN (Full-Stack) Web Developer focused on building responsive and user-friendly web applications. I work with React, Next.js, TypeScript, Node.js, Express.js, and MongoDB. Through hands-on projects, I'm developing my skills in full-stack development, authentication, REST APIs, and database management. I'm currently seeking an entry-level opportunity or internship where I can contribute, collaborate, and grow as a developer.",
 
-  aboutIntro:
-    "I'm an aspiring Full-Stack Web Developer focused on learning modern web technologies and building practical projects. My development journey involves strengthening my frontend skills while gradually expanding into backend development, databases, authentication, and application architecture. I value consistency, curiosity, problem-solving, and continuous learning. I'm looking for opportunities to apply my skills, collaborate with others, and grow through real-world development challenges.",
-}
+  aboutIntro: `I'm a Junior MERN Stack Web Developer with a strong interest in building modern, scalable, and user-friendly web applications.
+
+My journey in web development started with learning HTML, CSS, and JavaScript, followed by React and Next.js for frontend development. Gradually, I expanded my knowledge into backend development using Node.js, Express.js, MongoDB, and Mongoose.
+
+I have developed full-stack projects like SalonBook and StudioSpace, where I gained practical experience in REST APIs, authentication, role-based access control, booking systems, database management, and payment integration.
+
+I believe in learning by building real-world applications, solving technical challenges, and continuously improving my development skills.
+
+Currently, I'm focused on strengthening my MERN stack knowledge, improving code quality, and preparing myself for a Junior Web Developer role or internship.`,
+};
+
 
 export const meta = {
   description:

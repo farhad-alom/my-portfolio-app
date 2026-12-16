@@ -5,7 +5,7 @@ import { content, site } from "@/lib/site"
 
 const quickFacts = [
   { icon: MapPin, label: "Based in", value: site.location },
-  { icon: Target, label: "Focus", value: "Frontend now, backend next" },
+  { icon: Target, label: "Focus", value: "Frontend & Backend Development" },
   {
     icon: BookOpen,
     label: "Currently learning",

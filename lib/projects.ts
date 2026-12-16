@@ -125,7 +125,6 @@ export const projects: Project[] = [
       "Better Auth",
       "JWT",
       "Tailwind CSS",
-      "Swiper.js",
     ],
     overview:
       "StudioSpace is a peer-to-peer platform for sharing creative workspaces. Visitors can search studios by title or location, filter by category, and book a date and time slot with a live hourly price. Studio owners can add, update, and delete their own listings. I built the client with Next.js and the REST API with Express.js and MongoDB. Authentication uses Better Auth with Google login, and the session is kept in an HTTPOnly cookie.",

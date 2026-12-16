@@ -46,7 +46,7 @@ export default function Skills() {
           id="skills-heading"
           eyebrow="Skills"
           title="The tools I use to build for the web"
-          description="These are the technologies I am actively practising. I am at the start of my journey, so I focus on understanding the fundamentals rather than claiming mastery."
+          description="I work with modern frontend and backend technologies to build full-stack web applications. My technical skills are growing through hands-on projects, practical implementation, and continuous learning. I focus on writing maintainable code, building responsive interfaces, developing REST APIs, and implementing secure authentication systems."
         />
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
