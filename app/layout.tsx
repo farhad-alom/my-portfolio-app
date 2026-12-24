@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   creator: site.name,
   keywords: [
     "Farhad Alom",
-    "Junior MERN Stack Web Developer",
+    "Full-Stack Web Developer",
     "MERN stack developer",
     "React developer",
     "Next.js developer",

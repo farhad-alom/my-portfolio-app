@@ -4,8 +4,8 @@
  */
 export const site = {
   name: "Md. Farhad Alom",
-  title: "Junior MERN Stack Web Developer",
-  focus: "Junior MERN Stack Web Development",
+  title: "Full-Stack Web Developer",
+  focus: "Full-Stack Web Development",
   location: "Rajshahi, Bangladesh",
   email: "farhadwebdevs@gmail.com",
   phone: "+8801735287645",
@@ -45,20 +45,20 @@ export const site = {
   practicalExperience: [
     "Building responsive interfaces with React.js, Next.js, and Tailwind CSS",
     "Developing RESTful APIs with Node.js and Express.js",
-    "Working with MongoDB and Mongoose for application data",
-    "Implementing authentication flows with Better Auth, JWT, and Google OAuth",
-    "Integrating Stripe Checkout in a real booking workflow",
+    "Working with MongoDB, Mongoose, and aggregation pipelines",
+    "Implementing authentication and role-based access with Better Auth, JWT, and Google OAuth",
+    "Integrating Stripe and SSLCommerz payments with server-side verification",
   ],
 
   /** Areas I am actively improving through hands-on development. */
   currentlyLearning: [
-    "Advanced Next.js App Router concepts",
-    "TypeScript for safer, maintainable code",
-    "Authentication and authorization patterns",
-    "REST API design and error handling",
-    "MongoDB data modelling",
-    "Payment integration and secure application development",
-    "Clean, maintainable code and practical debugging",
+    "Advanced Next.js and server-side rendering",
+    "Advanced TypeScript patterns",
+    "Automated testing for APIs and payment flows",
+    "System design and scalable backend architecture",
+    "MongoDB indexing and aggregation performance",
+    "Web application security best practices",
+    "AI integration in real-world applications",
   ],
 } as const
 
@@ -75,13 +75,10 @@ export const navLinks = [
 /** Long copy that you may want to rewrite — kept in one place. */
 export const content = {
   heroIntro:
-    "I am a Junior MERN Stack Web Developer focused on building modern, responsive web applications. Through projects like SalonBook and StudioSpace, I have worked across the frontend and backend with React, Next.js, Node.js, Express.js, and MongoDB. I enjoy solving real development problems and I am looking to join a collaborative team where I can contribute, learn, and grow as a developer.",
+    "I am a Full-Stack Web Developer building secure, responsive web applications. From HaatNexus, my largest marketplace project, to SalonBook and StudioSpace, I work with TypeScript, React, Next.js, Node.js, Express.js, and MongoDB, including authentication and payments. I enjoy solving real problems and am eager to join a collaborative team where I can contribute, learn, and grow.",
 
   aboutParagraphs: [
-    "I am Md. Farhad Alom, a Junior MERN Stack Web Developer based in Rajshahi, Bangladesh. My current focus is on modern web development, where I work with JavaScript, TypeScript, React, Next.js, Node.js, Express.js, and MongoDB to build practical, user-friendly applications.",
-    "My programming journey began with frontend fundamentals such as HTML, CSS, and JavaScript. As I built more projects, I became interested in how complete applications work behind the interface, which led me to learn backend development with Node.js, Express.js, RESTful APIs, and MongoDB.",
-    "I learn best through hands-on development. While building projects like SalonBook and StudioSpace, I worked with real application needs such as API integration, database modelling, authentication, booking workflows, payment handling, and role-based access. These experiences have helped me understand how different parts of a web application connect and support each other.",
-    "I value continuous learning, problem-solving, adaptability, and team collaboration. I enjoy exploring new technologies, improving my code through practice, and understanding how to build reliable features step by step. My goal is to keep growing into a stronger full-stack developer who can contribute meaningful work to a professional team.",
+    "I am Md. Farhad Alom, a Full-Stack Web Developer from Rajshahi, Bangladesh. I work with TypeScript, React, Next.js, Node.js, Express.js, and MongoDB, having started with HTML, CSS, and JavaScript. I learn best by building. HaatNexus, SalonBook, and StudioSpace gave me hands-on experience with authentication, role-based access, payments, and database design. I am eager to learn, open to feedback, and ready to contribute to a collaborative team.",
   ],
 
   skillsIntro:
@@ -94,12 +91,12 @@ export const content = {
     "Hands-on projects are where I learn the most. Here are the two full-stack applications I have built so far.",
 
   contactIntro:
-    "I am open to junior web development roles, internships, and project collaborations. If you think I could be a good fit for your team, I would be glad to hear from you.",
+    "I am open to full-stack web development roles, internships, and project collaborations. I am eager to learn and contribute, so if you think I could be a good fit for your team, I would be glad to hear from you.",
 }
 
 export const meta = {
   description:
-    "Md. Farhad Alom is a Junior MERN Stack Web Developer based in Rajshahi, Bangladesh. Explore his skills in React, Next.js, Node.js, and MongoDB, view his projects, and download his CV.",
+    "Md. Farhad Alom is a Full-Stack Web Developer from Rajshahi, Bangladesh. Explore HaatNexus and other projects built with Next.js, TypeScript, Node.js, and MongoDB, and download his CV.",
   /** Optional: set NEXT_PUBLIC_SITE_URL in .env later for absolute links (e.g. Open Graph). */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "",
 }

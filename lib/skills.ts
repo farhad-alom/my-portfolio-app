@@ -36,6 +36,8 @@ import {
   SiTailwindcss,
   SiTypescript,
   SiVercel,
+  SiFramer,
+  SiGooglegemini,
 } from "react-icons/si"
 
 export type SkillIcon = ComponentType<{ className?: string }>
@@ -222,6 +224,15 @@ export const skills: Skill[] = [
     description: "Fluid layouts that adapt cleanly across all screen sizes.",
   },
 
+  {
+    id: "motion",
+    name: "Motion",
+    category: "frontend",
+    icon: SiFramer,
+    color: "#FFF312",
+    description: "Animations and interactions for React interfaces.",
+  },
+
   // Category 3: Backend Development (3)
   {
     id: "nodejs",
@@ -305,7 +316,7 @@ export const skills: Skill[] = [
     category: "payments",
     icon: CreditCard,
     color: "#EC4899",
-    description: "Local payment gateway integration for booking flows.",
+    description: "Local payment gateway integration for marketplace payments.",
   },
 
   // Category 6: Development Tools & Deployment (4)
@@ -332,6 +343,15 @@ export const skills: Skill[] = [
     icon: SiVercel,
     color: "#FFFFFF",
     description: "Zero-config cloud deployment for Next.js applications.",
+  },
+
+  {
+    id: "gemini-api",
+    name: "Google Gemini API",
+    category: "tools",
+    icon: SiGooglegemini,
+    color: "#8E75B2",
+    description: "Adding AI assistant features to web applications.",
   },
   {
     id: "ai-assisted-coding",

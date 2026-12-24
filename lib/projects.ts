@@ -24,6 +24,70 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+
+  {
+    slug: "haatnexus",
+    title: "HaatNexus",
+    image: "/haatnexus.png",
+    summary:
+      "A full-stack community marketplace for buying and selling pre-owned goods, with verified sellers, moderated listings, Stripe and SSLCommerz payments, and an AI shopping assistant.",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+      "JWT",
+      "Stripe",
+      "SSLCommerz",
+      "Gemini API",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Motion",
+    ],
+    overview:
+      "HaatNexus is a marketplace where community members can buy and sell pre-owned products. Sellers need admin approval, and every new listing is reviewed before it goes public. Buyers can search, filter, save, pay online, track orders, and leave reviews. I built the client with Next.js and the REST API with Express.js, TypeScript, and MongoDB. Authentication uses Better Auth, protected API routes verify JWT and roles, and payments support Stripe and SSLCommerz in test mode.",
+    features: [
+      "Separate dashboards for buyers, sellers, and admins with role-based access",
+      "Seller approval and listing moderation by the admin",
+      "Search, filters, sorting, and pagination handled by the backend",
+      "Stripe and SSLCommerz checkout with server-side payment verification",
+      "Order tracking, PDF receipts, wishlist, and reviews for delivered orders",
+      "AI shopping assistant that recommends real listings from the platform",
+      "Analytics built with MongoDB aggregation pipelines",
+      "Email and dashboard notifications for important updates",
+    ],
+    challenges: [
+      {
+        title: "Handling two payment gateways",
+        solution:
+          "Stripe and SSLCommerz work differently and charge in different currencies. I kept one shared order fulfillment flow, verified every payment on the server, and added checks so the same order is not paid or processed twice.",
+      },
+      {
+        title: "Risky SSLCommerz payments",
+        solution:
+          "Some payments can be flagged as high risk. These orders are not confirmed automatically. The admin reviews them and then approves or refunds them.",
+      },
+      {
+        title: "Build error during deployment",
+        solution:
+          "The server deployment failed because TypeScript did not recognize req.user on Vercel. I fixed it by correcting how the custom Express type declaration was included.",
+      },
+    ],
+    improvements: [
+      "Add real-time chat between buyers and sellers",
+      "Notify users when a wishlist item's price drops",
+      "Cancel old unpaid orders automatically",
+      "Add automated tests for the payment and approval flows",
+    ],
+    repoUrl: "https://github.com/farhad-alom/haatnexus-client",
+    liveUrl: "https://haatnexus-web.vercel.app",
+    isPlaceholder: false,
+  },
+
+
   {
     slug: "salonbook",
     title: "SalonBook",

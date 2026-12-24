@@ -7,11 +7,11 @@ import { buttonVariants } from "@/components/ui/button"
 import type { Project } from "@/lib/projects"
 import { cn } from "@/lib/utils"
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project, featured = false }: { project: Project, featured?: boolean }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg">
+    <article className={cn("group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg", featured && "lg:flex-row")}>
       {/* Preview image, or a clean fallback illustration. */}
-      <div className="relative aspect-video overflow-hidden border-b border-border bg-linear-to-br from-primary/15 via-card to-card">
+      <div className={cn("relative aspect-video overflow-hidden border-b border-border bg-linear-to-br from-primary/15 via-card to-card", featured && "lg:aspect-auto lg:w-1/2 lg:border-r lg:border-b-0")}>
         {project.image ? (
           <Image
             src={project.image}

@@ -19,8 +19,10 @@ export default function Projects() {
         />
 
         <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:mt-14 lg:gap-8">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {projects.map((project, index) => (
+            <div key={project.slug} className={index === 0 ? "sm:col-span-2" : ""}>
+              <ProjectCard project={project} featured={index === 0} />
+            </div>
           ))}
         </div>
       </div>
